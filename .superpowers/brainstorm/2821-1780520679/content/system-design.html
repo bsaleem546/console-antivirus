@@ -1,0 +1,145 @@
+<h2>Production Antivirus — System Design</h2>
+<p class="subtitle">Review each layer. This is what we'll build.</p>
+
+<div class="section">
+  <span class="label">Architecture Overview</span>
+  <div class="mockup">
+    <div class="mockup-header">Component Map</div>
+    <div class="mockup-body" style="font-family:monospace;font-size:13px;line-height:2;">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:12px;">
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:12px;">
+          <div style="color:#38bdf8;font-weight:bold;margin-bottom:6px;">🖥️ CLI Layer</div>
+          <div style="color:#94a3b8;font-size:12px;">Program.cs<br/>CommandParser<br/>ScanCommand<br/>UpdateCommand<br/>ReportCommand</div>
+        </div>
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:12px;">
+          <div style="color:#a78bfa;font-weight:bold;margin-bottom:6px;">🔍 Scan Engine</div>
+          <div style="color:#94a3b8;font-size:12px;">ScanOrchestrator<br/>FileScanner<br/>HeuristicAnalyzer<br/>QuarantineManager<br/>ScanReporter</div>
+        </div>
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:12px;">
+          <div style="color:#34d399;font-weight:bold;margin-bottom:6px;">💾 Disk Health</div>
+          <div style="color:#94a3b8;font-size:12px;">SmartReader<br/>ChkdskRunner<br/>BadSectorMapper<br/>DiskHealthReport</div>
+        </div>
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:12px;">
+          <div style="color:#fb923c;font-weight:bold;margin-bottom:6px;">🗂️ Signature DB</div>
+          <div style="color:#94a3b8;font-size:12px;">SignatureStore<br/>HashDatabase<br/>YaraEngine<br/>ClamAvUpdater</div>
+        </div>
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:12px;">
+          <div style="color:#f472b6;font-weight:bold;margin-bottom:6px;">🎨 UI Layer</div>
+          <div style="color:#94a3b8;font-size:12px;">Spectre.Console<br/>ScanProgress<br/>ThreatTable<br/>DiskHealthPanel</div>
+        </div>
+        <div style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:12px;">
+          <div style="color:#fbbf24;font-weight:bold;margin-bottom:6px;">⚙️ Config</div>
+          <div style="color:#94a3b8;font-size:12px;">appsettings.json<br/>ScanProfiles<br/>ExclusionList<br/>QuarantinePath</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">Scan Modes</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+    <div style="background:#0f172a;border:1px solid #1e3a5f;border-radius:6px;padding:12px;">
+      <div style="color:#38bdf8;font-weight:bold;">⚡ Quick Scan</div>
+      <div style="color:#94a3b8;font-size:12px;margin-top:6px;">Scans hotspots:<br/>• %TEMP%<br/>• Downloads<br/>• AppData\Roaming<br/>• Startup folders<br/>• Running processes</div>
+    </div>
+    <div style="background:#0f172a;border:1px solid #1e3a5f;border-radius:6px;padding:12px;">
+      <div style="color:#a78bfa;font-weight:bold;">🔬 Full Scan</div>
+      <div style="color:#94a3b8;font-size:12px;margin-top:6px;">Scans all drives:<br/>• Every file recursively<br/>• Parallel scanning<br/>• Skips locked system files<br/>• Reports scan time</div>
+    </div>
+    <div style="background:#0f172a;border:1px solid #1e3a5f;border-radius:6px;padding:12px;">
+      <div style="color:#34d399;font-weight:bold;">📁 Custom Scan</div>
+      <div style="color:#94a3b8;font-size:12px;margin-top:6px;">User-specified path:<br/>• antivirus scan C:\path<br/>• File or directory<br/>• Recursive by default<br/>• Depth limit option</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">Detection Layers</span>
+  <div class="mockup">
+    <div class="mockup-header">3-Layer Detection Pipeline (per file)</div>
+    <div class="mockup-body" style="font-family:monospace;font-size:13px;padding:16px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <div style="background:#1e3a5f;border-radius:4px;padding:6px 12px;color:#38bdf8;white-space:nowrap;">1. Hash Check</div>
+        <div style="color:#475569;">→</div>
+        <div style="color:#94a3b8;font-size:12px;">SHA-256 compared against bundled DB + ClamAV hashes. Instant O(1) lookup. ~500k known malware hashes.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <div style="background:#2d1f4e;border-radius:4px;padding:6px 12px;color:#a78bfa;white-space:nowrap;">2. YARA Rules</div>
+        <div style="color:#475569;">→</div>
+        <div style="color:#94a3b8;font-size:12px;">Pattern matching on file content. Detects packers, exploit code, macro viruses, ransomware patterns. ~200 curated rules.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="background:#1a3328;border-radius:4px;padding:6px 12px;color:#34d399;white-space:nowrap;">3. Heuristics</div>
+        <div style="color:#475569;">→</div>
+        <div style="color:#94a3b8;font-size:12px;">Suspicious indicators: entropy (packed/encrypted), PE header anomalies, embedded scripts, abnormal file extensions.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">CLI Commands</span>
+  <div style="background:#0f172a;border-radius:6px;padding:14px;font-family:monospace;font-size:13px;color:#e2e8f0;">
+    <div style="color:#64748b;margin-bottom:8px;"># Scanning</div>
+    <div style="margin-bottom:4px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#a78bfa;">scan --quick</span></div>
+    <div style="margin-bottom:4px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#a78bfa;">scan --full</span></div>
+    <div style="margin-bottom:12px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#a78bfa;">scan --path</span> C:\Users\Bilal\Downloads</div>
+    <div style="color:#64748b;margin-bottom:8px;"># Disk health</div>
+    <div style="margin-bottom:12px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#34d399;">disk --check</span> <span style="color:#64748b;">[--drive C]</span></div>
+    <div style="color:#64748b;margin-bottom:8px;"># Signatures</div>
+    <div style="margin-bottom:4px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#fb923c;">update</span></div>
+    <div style="margin-bottom:12px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#fb923c;">update --force</span></div>
+    <div style="color:#64748b;margin-bottom:8px;"># Reports & quarantine</div>
+    <div style="margin-bottom:4px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#f472b6;">report --last</span></div>
+    <div style="margin-bottom:4px;"><span style="color:#38bdf8;">antivirus</span> <span style="color:#f472b6;">quarantine --list</span></div>
+    <div><span style="color:#38bdf8;">antivirus</span> <span style="color:#f472b6;">quarantine --restore</span> &lt;id&gt;</div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">Terminal UI Preview</span>
+  <div class="mockup">
+    <div class="mockup-header">antivirus scan --quick</div>
+    <div class="mockup-body" style="font-family:monospace;font-size:12px;line-height:1.8;color:#e2e8f0;padding:14px;background:#0f172a;">
+      <div style="color:#38bdf8;">╔══════════════════════════════════════════════╗</div>
+      <div style="color:#38bdf8;">║  🛡️  ANTIVIRUS  v1.0  — Quick Scan Mode      ║</div>
+      <div style="color:#38bdf8;">╚══════════════════════════════════════════════╝</div>
+      <div style="margin-top:8px;color:#64748b;">Scanning 6 hotspot locations...</div>
+      <div style="color:#a78bfa;">⠸ Scanning  %TEMP%  [████████░░░░]  2,341 / 3,100 files</div>
+      <div style="margin-top:8px;">
+        <span style="color:#ef4444;">⚠ THREAT</span>  <span style="color:#fbbf24;">suspicious.exe</span>  <span style="color:#64748b;">→ Trojan.GenericKD  [HIGH]</span>
+      </div>
+      <div>
+        <span style="color:#f97316;">⚠ WARN  </span>  <span style="color:#fbbf24;">setup.bat       </span>  <span style="color:#64748b;">→ Heuristic: hidden script</span>
+      </div>
+      <div style="margin-top:8px;color:#64748b;">────────────────────────────────────────────────</div>
+      <div style="margin-top:4px;">
+        <span style="color:#94a3b8;">Files scanned:  </span><span style="color:#e2e8f0;">12,847</span>
+        <span style="color:#94a3b8;">  Threats:  </span><span style="color:#ef4444;">1</span>
+        <span style="color:#94a3b8;">  Warnings:  </span><span style="color:#f97316;">1</span>
+        <span style="color:#94a3b8;">  Time:  </span><span style="color:#e2e8f0;">14.2s</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">NuGet Packages</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:#0f172a;border-radius:6px;padding:10px;font-size:13px;">
+      <div style="color:#38bdf8;">Spectre.Console</div><div style="color:#64748b;">Rich terminal UI, progress bars, tables</div>
+    </div>
+    <div style="background:#0f172a;border-radius:6px;padding:10px;font-size:13px;">
+      <div style="color:#a78bfa;">System.CommandLine</div><div style="color:#64748b;">CLI argument parsing (Microsoft)</div>
+    </div>
+    <div style="background:#0f172a;border-radius:6px;padding:10px;font-size:13px;">
+      <div style="color:#34d399;">dnYara</div><div style="color:#64748b;">.NET YARA rule engine bindings</div>
+    </div>
+    <div style="background:#0f172a;border-radius:6px;padding:10px;font-size:13px;">
+      <div style="color:#fb923c;">Microsoft.Extensions.*</div><div style="color:#64748b;">DI, Configuration, Logging</div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:1.5rem;">Does this design look right? Reply in the terminal to confirm or request changes.</p>

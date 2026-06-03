@@ -1,0 +1,42 @@
+<h2>Antivirus System — Architecture Approach</h2>
+<p class="subtitle">Which overall architecture should we use for your terminal-based antivirus?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Signature-Based + Heuristic Engine</h3>
+      <p>Downloads and maintains a local virus definition database (ClamAV-compatible or custom). Scans files by matching byte patterns and MD5/SHA hashes. Adds heuristic rules for suspicious patterns (macro scripts, packed executables, known exploit code).</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Industry-standard approach</li><li>Very low false positives</li><li>Offline capable</li><li>Fast on known threats</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Misses zero-day threats</li><li>Needs regular definition updates</li><li>Large DB size (~250MB+)</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Cloud + Local Hybrid (VirusTotal API)</h3>
+      <p>Computes SHA-256 hashes of files and checks against VirusTotal's API (60+ AV engines). Falls back to local heuristic checks for large files or offline mode. Keeps a local cache of previously seen hashes.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>60+ AV engines for free</li><li>Always up-to-date definitions</li><li>No local DB to maintain</li><li>Excellent detection rate</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Requires internet + API key</li><li>Rate-limited (4 req/min free)</li><li>Privacy: hashes sent to cloud</li><li>Slower for large scans</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Combined: Local Signatures + Cloud Fallback + Bad Sector Detection</h3>
+      <p>Three-layer defense: (1) Fast local hash/signature check, (2) Cloud VirusTotal lookup for unknowns, (3) Windows disk health via S.M.A.R.T. + CHKDSK integration for bad sector detection. Fully modular — each layer is independent.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul><li>Best detection coverage</li><li>Works offline (degraded mode)</li><li>Covers disk health too</li><li>Production-grade architecture</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Most complex to build</li><li>Requires API key for cloud layer</li><li>Admin rights for disk scanning</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:1.5rem;">⭐ Recommended: <strong>Option C</strong> — gives you real production depth with all three pillars working together.</p>
