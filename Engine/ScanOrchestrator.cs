@@ -1,0 +1,114 @@
+using Antivirus.Config;
+using Antivirus.Models;
+using Microsoft.Extensions.Options;
+
+namespace Antivirus.Engine;
+
+public interface IScanOrchestrator
+{
+    Task<ScanResult> QuickScanAsync(IProgress<string> progress, CancellationToken ct = default);
+    Task<ScanResult> FullScanAsync(IProgress<string> progress, CancellationToken ct = default);
+    Task<ScanResult> CustomScanAsync(string path, IProgress<string> progress, CancellationToken ct = default);
+}
+
+public sealed class ScanOrchestrator : IScanOrchestrator
+{
+    private readonly IFileScanner _scanner;
+    private readonly AntivirusOptions _options;
+
+    private static readonly string[] QuickScanPaths =
+    [
+        Path.GetTempPath(),
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"),
+        Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "Programs", "Startup"),
+    ];
+
+    public ScanOrchestrator(IFileScanner scanner, IOptions<AntivirusOptions> options)
+    {
+        _scanner = scanner;
+        _options = options.Value;
+    }
+
+    public Task<ScanResult> QuickScanAsync(IProgress<string> progress, CancellationToken ct = default) =>
+        ScanPathsAsync(QuickScanPaths.Where(Directory.Exists).ToArray(), progress, ct);
+
+    public Task<ScanResult> FullScanAsync(IProgress<string> progress, CancellationToken ct = default)
+    {
+        var drives = DriveInfo.GetDrives()
+            .Where(d => d.IsReady && d.DriveType == DriveType.Fixed)
+            .Select(d => d.RootDirectory.FullName)
+            .ToArray();
+        return ScanPathsAsync(drives, progress, ct);
+    }
+
+    public Task<ScanResult> CustomScanAsync(string path, IProgress<string> progress, CancellationToken ct = default) =>
+        ScanPathsAsync([path], progress, ct);
+
+    private async Task<ScanResult> ScanPathsAsync(string[] roots, IProgress<string> progress, CancellationToken ct)
+    {
+        var start = DateTime.UtcNow;
+        var threats = new System.Collections.Concurrent.ConcurrentBag<ThreatEntry>();
+        var warnings = new System.Collections.Concurrent.ConcurrentBag<ThreatEntry>();
+        var errors = new System.Collections.Concurrent.ConcurrentBag<string>();
+        long fileCount = 0;
+
+        var files = roots.SelectMany(EnumerateFiles);
+
+        var options = new ParallelOptions
+        {
+            MaxDegreeOfParallelism = _options.ScanParallelism,
+            CancellationToken = ct
+        };
+
+        await Parallel.ForEachAsync(files, options, async (file, token) =>
+        {
+            try
+            {
+                Interlocked.Increment(ref fileCount);
+                progress.Report(file);
+                var threat = await _scanner.ScanFileAsync(file, token);
+                if (threat is null) return;
+                if (threat.Severity >= ThreatSeverity.High)
+                    threats.Add(threat);
+                else
+                    warnings.Add(threat);
+            }
+            catch (Exception ex)
+            {
+                errors.Add($"{file}: {ex.Message}");
+            }
+        });
+
+        return new ScanResult(start, DateTime.UtcNow, fileCount,
+            threats.ToList(), warnings.ToList(), errors.ToList());
+    }
+
+    private IEnumerable<string> EnumerateFiles(string root)
+    {
+        if (!Directory.Exists(root) && !File.Exists(root))
+            yield break;
+
+        if (File.Exists(root))
+        {
+            yield return root;
+            yield break;
+        }
+
+        IEnumerable<string> files;
+        try { files = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories); }
+        catch { yield break; }
+
+        foreach (var file in files)
+        {
+            if (_options.ExcludedPaths.Any(e => file.StartsWith(e, StringComparison.OrdinalIgnoreCase)))
+                continue;
+            var ext = Path.GetExtension(file).ToLowerInvariant();
+            if (_options.ExcludedExtensions.Contains(ext))
+                continue;
+            yield return file;
+        }
+    }
+}
