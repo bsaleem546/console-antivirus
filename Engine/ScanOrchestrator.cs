@@ -9,6 +9,7 @@ public interface IScanOrchestrator
     Task<ScanResult> QuickScanAsync(IProgress<string> progress, CancellationToken ct = default);
     Task<ScanResult> FullScanAsync(IProgress<string> progress, CancellationToken ct = default);
     Task<ScanResult> CustomScanAsync(string path, IProgress<string> progress, CancellationToken ct = default);
+    Task<ScanResult> InfostealerScanAsync(IProgress<string> progress, CancellationToken ct = default);
 }
 
 public sealed class ScanOrchestrator : IScanOrchestrator
@@ -24,6 +25,38 @@ public sealed class ScanOrchestrator : IScanOrchestrator
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"),
         Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "Programs", "Startup"),
+    ];
+
+    // High-value infostealer targets: browser creds, wallets, Discord tokens
+    private static string[] InfostealerTargetPaths =>
+    [
+        // Chrome / Chromium family
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Google", "Chrome", "User Data", "Default"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Microsoft", "Edge", "User Data", "Default"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "BraveSoftware", "Brave-Browser", "User Data", "Default"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Opera Software", "Opera Stable"),
+        // Firefox
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "Mozilla", "Firefox", "Profiles"),
+        // Discord tokens
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "discord", "Local Storage", "leveldb"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "discordcanary", "Local Storage", "leveldb"),
+        // Crypto wallets
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "Exodus", "exodus.wallet"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "Electrum", "wallets"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "Ethereum", "keystore"),
+        // Common drop zones
+        Path.GetTempPath(),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"),
     ];
 
     public ScanOrchestrator(IFileScanner scanner, IOptions<AntivirusOptions> options)
@@ -46,6 +79,9 @@ public sealed class ScanOrchestrator : IScanOrchestrator
 
     public Task<ScanResult> CustomScanAsync(string path, IProgress<string> progress, CancellationToken ct = default) =>
         ScanPathsAsync([path], progress, ct);
+
+    public Task<ScanResult> InfostealerScanAsync(IProgress<string> progress, CancellationToken ct = default) =>
+        ScanPathsAsync(InfostealerTargetPaths.Where(p => Directory.Exists(p) || File.Exists(p)).ToArray(), progress, ct);
 
     private async Task<ScanResult> ScanPathsAsync(string[] roots, IProgress<string> progress, CancellationToken ct)
     {

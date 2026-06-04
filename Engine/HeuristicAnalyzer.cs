@@ -11,9 +11,19 @@ public sealed class HeuristicAnalyzer : IHeuristicAnalyzer
 
     private static readonly string[] SuspiciousStrings =
     [
+        // Generic launchers
         "powershell -enc", "powershell -w hidden", "cmd.exe /c",
         "regsvr32", "mshta", "wscript", "cscript",
-        "Your files have been encrypted", "bitcoin", ".onion"
+        // Ransomware
+        "Your files have been encrypted", "bitcoin", ".onion",
+        // Infostealer — exfil channels
+        "api.telegram.org/bot", "discord.com/api/webhooks", "discordapp.com/api/webhooks",
+        // Infostealer — credential targets
+        "Login Data", "wallet.dat", "seed phrase", "private key",
+        // Infostealer — known families
+        "grabber", "FileGrabber", "PasswordGrabber", "stealer",
+        // Infostealer — fingerprinting
+        "api.ipify.org", "ip-api.com",
     ];
 
     private static readonly string[] ExecutableExtensions =
