@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(bash *)"
+      "Bash(bash *)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\" -Recurse | ForEach-Object { $_.FullName } | Sort-Object)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\" -Recurse -Depth 2)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "PowerShell(New-Item *)"
     ]
   }
 }
