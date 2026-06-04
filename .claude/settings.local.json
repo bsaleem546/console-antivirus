@@ -15,7 +15,9 @@
       "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Models\\\\ThreatEntry.cs)",
       "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Models\\\\ScanResult.cs)",
       "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Models\\\\QuarantineEntry.cs)",
-      "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Config\\\\AntivirusOptions.cs)"
+      "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Config\\\\AntivirusOptions.cs)",
+      "Bash(dotnet run *)",
+      "Bash(dotnet test *)"
     ]
   }
 }

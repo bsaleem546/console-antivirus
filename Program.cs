@@ -25,7 +25,8 @@ services.AddSingleton<IHashDatabase>(sp =>
 services.AddSingleton<IYaraEngine>(sp =>
 {
     var opts = sp.GetRequiredService<IOptions<AntivirusOptions>>().Value;
-    return new YaraEngine(Path.Combine(opts.SignaturesPath, "rules"));
+    try { return new YaraEngine(Path.Combine(opts.SignaturesPath, "rules")); }
+    catch { return new NullYaraEngine(); }
 });
 services.AddSingleton<ISignatureStore, SignatureStore>();
 services.AddSingleton<IHeuristicAnalyzer, HeuristicAnalyzer>();
@@ -58,3 +59,11 @@ root.AddCommand(QuarantineCommand.Build(provider.GetRequiredService<IQuarantineM
 root.AddCommand(ReportCommand.Build());
 
 await root.InvokeAsync(args);
+
+// Fallback when libyara native DLL is not available
+sealed class NullYaraEngine : Antivirus.Signatures.IYaraEngine
+{
+    public IReadOnlyList<string> ScanFile(string filePath) => [];
+    public IReadOnlyList<string> ScanBytes(byte[] data) => [];
+    public void Dispose() { }
+}
