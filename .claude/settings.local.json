@@ -5,7 +5,17 @@
       "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\" -Recurse | ForEach-Object { $_.FullName } | Sort-Object)",
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\" -Recurse -Depth 2)",
       "Bash(Select-Object FullName, PSIsContainer)",
-      "PowerShell(New-Item *)"
+      "PowerShell(New-Item *)",
+      "Bash(dotnet build *)",
+      "PowerShell(Add-Type -Path \"C:\\\\Users\\\\Bilal\\\\.nuget\\\\packages\\\\dnyara\\\\2.0.0\\\\lib\\\\netstandard2.0\\\\dnYara.dll\"; [dnYara.Compiler].GetMembers\\(\\) | Select-Object Name, MemberType | Sort-Object MemberType, Name)",
+      "PowerShell(Add-Type -Path \"C:\\\\Users\\\\Bilal\\\\.nuget\\\\packages\\\\dnyara\\\\2.0.0\\\\lib\\\\netstandard2.0\\\\dnYara.dll\" 2>$null; [dnYara.Scanner].GetMembers\\(\\) | Select-Object Name, MemberType | Sort-Object MemberType, Name; [dnYara.CompiledRules].GetMembers\\(\\) | Select-Object Name, MemberType | Sort-Object MemberType, Name)",
+      "PowerShell(Add-Type -Path \"C:\\\\Users\\\\Bilal\\\\.nuget\\\\packages\\\\dnyara\\\\2.0.0\\\\lib\\\\netstandard2.0\\\\dnYara.dll\" 2>$null; [System.AppDomain]::CurrentDomain.GetAssemblies\\(\\) | Where-Object { $_.GetName\\(\\).Name -eq \"dnYara\" } | ForEach-Object { $_.GetTypes\\(\\) | Select-Object FullName })",
+      "PowerShell(dotnet run *)",
+      "PowerShell(dotnet build *)",
+      "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Models\\\\ThreatEntry.cs)",
+      "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Models\\\\ScanResult.cs)",
+      "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Models\\\\QuarantineEntry.cs)",
+      "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Config\\\\AntivirusOptions.cs)"
     ]
   }
 }

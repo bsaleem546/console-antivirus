@@ -73,3 +73,4 @@ C:\Users\Bilal\Desktop\office\antivirus\obj\Debug\net9.0\refint\antivirus.dll
 C:\Users\Bilal\Desktop\office\antivirus\obj\Debug\net9.0\antivirus.pdb
 C:\Users\Bilal\Desktop\office\antivirus\obj\Debug\net9.0\antivirus.genruntimeconfig.cache
 C:\Users\Bilal\Desktop\office\antivirus\obj\Debug\net9.0\ref\antivirus.dll
+C:\Users\Bilal\Desktop\office\antivirus\bin\Debug\net9.0\signatures\rules\baseline.yar
