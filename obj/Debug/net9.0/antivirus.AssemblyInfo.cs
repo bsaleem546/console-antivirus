@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("antivirus")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+047ac987dd43362197ebd37eb764d1bee50bc0eb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+51ea9fbd036a03f66db17139b533f6b73819b360")]
 [assembly: System.Reflection.AssemblyProductAttribute("antivirus")]
 [assembly: System.Reflection.AssemblyTitleAttribute("antivirus")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

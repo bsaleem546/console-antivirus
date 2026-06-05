@@ -31,7 +31,7 @@ public sealed class ScanProgressRenderer
                 var progress = new Progress<string>(file =>
                 {
                     Interlocked.Increment(ref fileCount);
-                    task.Description = $"[green]Scanning[/] [grey]{Path.GetFileName(file)}[/] " +
+                    task.Description = $"[green]Scanning[/] [grey]{Markup.Escape(Path.GetFileName(file))}[/] " +
                                        $"[dim]({fileCount:N0} files)[/]";
                 });
 

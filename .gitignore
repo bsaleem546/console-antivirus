@@ -32,3 +32,25 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Quarantine — never commit quarantined malware
+**/Quarantine/
+
+# ClamAV signature databases — large binaries, pull via `dotnet run -- update`
+signatures/*.cvd
+signatures/*.db
+signatures/main/
+signatures/daily/
+
+# Scan reports — user data
+**/Reports/
+
+# Config overrides with secrets
+appsettings.local.json
+appsettings.*.local.json
+
+# Test results
+TestResults/
+
+# Superpowers brainstorm artifacts
+.superpowers/

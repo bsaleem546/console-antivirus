@@ -48,7 +48,8 @@ var root = new RootCommand("Antivirus -- terminal-based malware and disk health 
 root.AddCommand(ScanCommand.Build(
     provider.GetRequiredService<IScanOrchestrator>(),
     provider.GetRequiredService<ScanProgressRenderer>(),
-    provider.GetRequiredService<ThreatTableRenderer>()));
+    provider.GetRequiredService<ThreatTableRenderer>(),
+    provider.GetRequiredService<IQuarantineManager>()));
 
 root.AddCommand(DiskCommand.Build(
     provider.GetRequiredService<IDiskHealthReporter>(),

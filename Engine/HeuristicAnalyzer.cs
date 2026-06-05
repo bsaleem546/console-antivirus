@@ -29,6 +29,32 @@ public sealed class HeuristicAnalyzer : IHeuristicAnalyzer
     private static readonly string[] ExecutableExtensions =
         [".exe", ".dll", ".sys", ".scr", ".com"];
 
+    // Browser-managed read-only paths — strings inside are website content, not malware
+    private static readonly string[] BrowserNoisePaths =
+    [
+        "\\Code Cache\\",
+        "\\CacheStorage\\",
+        "\\Cache\\Cache_Data\\",
+        "\\Shared Dictionary\\cache\\",
+        "\\Service Worker\\ScriptCache\\",
+        "\\Service Worker\\CacheStorage\\",
+        "\\Extensions\\",
+        "\\IndexedDB\\",
+        "\\Local Storage\\leveldb\\",
+    ];
+
+    // Installer temp patterns — legitimate compressed binaries
+    private static readonly string[] InstallerTempPatterns =
+    [
+        "\\Temp\\WinGet\\",
+        "\\Temp\\vscode-",
+        "\\Temp\\windsurf-",
+        "\\Temp\\is-",
+        "\\Temp\\WarpSetup",
+        ".tmp.node",
+        ".tmp",
+    ];
+
     public IReadOnlyList<string> Analyze(string filePath)
     {
         var warnings = new List<string>();
@@ -41,17 +67,29 @@ public sealed class HeuristicAnalyzer : IHeuristicAnalyzer
 
             var bytes = File.ReadAllBytes(filePath);
 
-            CheckExtensionMismatch(filePath, bytes, warnings);
+            // Skip string checks for browser cache — content is from websites, not local threats
+            var isBrowserCache = BrowserNoisePaths.Any(p =>
+                filePath.Contains(p, StringComparison.OrdinalIgnoreCase));
+
+            CheckExtensionMismatch(filePath, bytes, warnings, isBrowserCache);
             CheckEntropy(filePath, bytes, warnings);
-            CheckSuspiciousStrings(bytes, warnings);
+
+            if (!isBrowserCache)
+                CheckSuspiciousStrings(filePath, bytes, warnings);
         }
         catch { }
 
         return warnings;
     }
 
-    private static void CheckExtensionMismatch(string filePath, byte[] bytes, List<string> warnings)
+    private static void CheckExtensionMismatch(string filePath, byte[] bytes, List<string> warnings, bool isBrowserCache)
     {
+        // Skip PE-mismatch check for browser cache and known installer temp extensions
+        if (isBrowserCache) return;
+        var isInstallerTemp = InstallerTempPatterns.Any(p =>
+            filePath.Contains(p, StringComparison.OrdinalIgnoreCase));
+        if (isInstallerTemp) return;
+
         var ext = Path.GetExtension(filePath).ToLowerInvariant();
         if (ExecutableExtensions.Contains(ext)) return;
         if (bytes.Length >= 2 && bytes[0] == PeHeader[0] && bytes[1] == PeHeader[1])
@@ -63,12 +101,17 @@ public sealed class HeuristicAnalyzer : IHeuristicAnalyzer
         var ext = Path.GetExtension(filePath).ToLowerInvariant();
         if (!ExecutableExtensions.Contains(ext)) return;
 
+        // Skip known legitimate installer locations in Temp
+        var isInstallerTemp = InstallerTempPatterns.Any(p =>
+            filePath.Contains(p, StringComparison.OrdinalIgnoreCase));
+        if (isInstallerTemp) return;
+
         var entropy = CalculateShannonEntropy(bytes);
         if (entropy > 7.2)
             warnings.Add($"High entropy ({entropy:F2}) — possibly packed or encrypted");
     }
 
-    private static void CheckSuspiciousStrings(byte[] bytes, List<string> warnings)
+    private static void CheckSuspiciousStrings(string filePath, byte[] bytes, List<string> warnings)
     {
         var text = System.Text.Encoding.UTF8.GetString(bytes);
         foreach (var s in SuspiciousStrings)
