@@ -133,12 +133,30 @@ public sealed class ScanOrchestrator : IScanOrchestrator
             yield break;
         }
 
-        IEnumerable<string> files;
-        try { files = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories); }
+        IEnumerator<string>? enumerator = null;
+        try
+        {
+            enumerator = Directory
+                .EnumerateFiles(root, "*", new EnumerationOptions
+                {
+                    IgnoreInaccessible = true,
+                    RecurseSubdirectories = true,
+                    AttributesToSkip = FileAttributes.ReparsePoint, // skip symlinks/junctions
+                })
+                .GetEnumerator();
+        }
         catch { yield break; }
 
-        foreach (var file in files)
+        while (true)
         {
+            string file;
+            try
+            {
+                if (!enumerator.MoveNext()) break;
+                file = enumerator.Current;
+            }
+            catch { continue; } // skip inaccessible directories mid-enumeration
+
             if (_options.ExcludedPaths.Any(e => file.StartsWith(e, StringComparison.OrdinalIgnoreCase)))
                 continue;
             var ext = Path.GetExtension(file).ToLowerInvariant();
@@ -146,5 +164,7 @@ public sealed class ScanOrchestrator : IScanOrchestrator
                 continue;
             yield return file;
         }
+
+        enumerator.Dispose();
     }
 }
