@@ -1,0 +1,192 @@
+{
+  ".claude/settings.local.json": {
+    "mtime": 1782244771.9846768,
+    "ast_hash": "22bfe46a48f2ff6aa7131e560792e1e4",
+    "semantic_hash": ""
+  },
+  "Commands/DiskCommand.cs": {
+    "mtime": 1780609098.7306967,
+    "ast_hash": "d74ad6749273e8e85331d4622118abc1",
+    "semantic_hash": ""
+  },
+  "Commands/QuarantineCommand.cs": {
+    "mtime": 1780609109.3161194,
+    "ast_hash": "5b002227e10fbdbe87d36aa11b63b290",
+    "semantic_hash": ""
+  },
+  "Commands/ReportCommand.cs": {
+    "mtime": 1780609114.4641945,
+    "ast_hash": "9dba4af821a30078ba0817c50bb91d00",
+    "semantic_hash": ""
+  },
+  "Commands/ScanCommand.cs": {
+    "mtime": 1780617142.3590975,
+    "ast_hash": "37a3013baa1f68d8eaa188a934ed7fe4",
+    "semantic_hash": ""
+  },
+  "Commands/UpdateCommand.cs": {
+    "mtime": 1780609102.6808922,
+    "ast_hash": "340fc53829085b92f842273082506591",
+    "semantic_hash": ""
+  },
+  "Config/AntivirusOptions.cs": {
+    "mtime": 1780521839.150496,
+    "ast_hash": "3c0385fcd9b64911a071a187b0bbc9ee",
+    "semantic_hash": ""
+  },
+  "Disk/ChkdskRunner.cs": {
+    "mtime": 1780609036.760037,
+    "ast_hash": "0fae16aa8937ac745bb216f6a315afa2",
+    "semantic_hash": ""
+  },
+  "Disk/DiskHealthReporter.cs": {
+    "mtime": 1780609040.765693,
+    "ast_hash": "e3598bd272c4153b20005fddcf315a3b",
+    "semantic_hash": ""
+  },
+  "Disk/SmartReader.cs": {
+    "mtime": 1780609031.1324387,
+    "ast_hash": "5ec6266e350ce3f0e53695e5eb635fb9",
+    "semantic_hash": ""
+  },
+  "Engine/FileScanner.cs": {
+    "mtime": 1780607951.8730204,
+    "ast_hash": "1e6f1b2505fcb0947ba9f7a1b0ea50e1",
+    "semantic_hash": ""
+  },
+  "Engine/HeuristicAnalyzer.cs": {
+    "mtime": 1780617119.3640077,
+    "ast_hash": "125f701f6ad917cabc5af593bcd2038f",
+    "semantic_hash": ""
+  },
+  "Engine/QuarantineManager.cs": {
+    "mtime": 1780608168.4236412,
+    "ast_hash": "44c094f47cbc5b71a772886cf9cbefd8",
+    "semantic_hash": ""
+  },
+  "Engine/ScanOrchestrator.cs": {
+    "mtime": 1780652876.543373,
+    "ast_hash": "1095ea11f626fc212630a16697c23802",
+    "semantic_hash": ""
+  },
+  "Models/DiskHealthReport.cs": {
+    "mtime": 1780521800.7750485,
+    "ast_hash": "dc016ff6b36b7043699b09fd65c4c042",
+    "semantic_hash": ""
+  },
+  "Models/QuarantineEntry.cs": {
+    "mtime": 1780521821.2695775,
+    "ast_hash": "9083a06e0f72aed6b64bddd063ea5929",
+    "semantic_hash": ""
+  },
+  "Models/ScanResult.cs": {
+    "mtime": 1780521788.1959925,
+    "ast_hash": "30610b3f8486cee6e05d70577612464e",
+    "semantic_hash": ""
+  },
+  "Models/ThreatEntry.cs": {
+    "mtime": 1780521771.653821,
+    "ast_hash": "9e4e5e6d73e710944b90f74d9d087048",
+    "semantic_hash": ""
+  },
+  "Program.cs": {
+    "mtime": 1780617155.5873892,
+    "ast_hash": "f79b68d0ff210ae83cf6cf784718e7c9",
+    "semantic_hash": ""
+  },
+  "UI/DiskHealthRenderer.cs": {
+    "mtime": 1780609159.3119268,
+    "ast_hash": "a8c66edb8eafe97c1cdae7d5441e22f3",
+    "semantic_hash": ""
+  },
+  "UI/ScanProgressRenderer.cs": {
+    "mtime": 1780652314.3325675,
+    "ast_hash": "15cb659cbf281cd0336d8be51f810c40",
+    "semantic_hash": ""
+  },
+  "UI/ThreatTableRenderer.cs": {
+    "mtime": 1780609156.8642597,
+    "ast_hash": "582e447f46724b310683a89a6992d66d",
+    "semantic_hash": ""
+  },
+  "antivirus.csproj": {
+    "mtime": 1780606599.6331205,
+    "ast_hash": "6e0eed419f7bfaf9d14760cac71e4bef",
+    "semantic_hash": ""
+  },
+  "appsettings.json": {
+    "mtime": 1780521756.0168357,
+    "ast_hash": "89408629cf54df1d95b326f5a20c81e1",
+    "semantic_hash": ""
+  },
+  "signatures/ClamAvUpdater.cs": {
+    "mtime": 1780609054.8703027,
+    "ast_hash": "2f063f6b1f0e2f996045b5fe5895c674",
+    "semantic_hash": ""
+  },
+  "signatures/HashDatabase.cs": {
+    "mtime": 1780522451.3370662,
+    "ast_hash": "630b1491f209ac663d0c5b6fa91e86f6",
+    "semantic_hash": ""
+  },
+  "signatures/SignatureStore.cs": {
+    "mtime": 1780606575.9551983,
+    "ast_hash": "018d6943fdd57b6ddb433410563367af",
+    "semantic_hash": ""
+  },
+  "signatures/YaraEngine.cs": {
+    "mtime": 1780606568.1218803,
+    "ast_hash": "4e99cf3f8e15f87b945433af301aa531",
+    "semantic_hash": ""
+  },
+  "tests/antivirus.Tests/Engine/FileScannerTests.cs": {
+    "mtime": 1780607990.6271467,
+    "ast_hash": "132770871884548ebac881f5e4ebba06",
+    "semantic_hash": ""
+  },
+  "tests/antivirus.Tests/Engine/HashDatabaseTests.cs": {
+    "mtime": 1780522475.2127092,
+    "ast_hash": "f72303b2a419a95c2f0b2ed6a5193e47",
+    "semantic_hash": ""
+  },
+  "tests/antivirus.Tests/Engine/HeuristicAnalyzerTests.cs": {
+    "mtime": 1780607128.8554566,
+    "ast_hash": "a9c828b50f64902797f6e086e6160a49",
+    "semantic_hash": ""
+  },
+  "tests/antivirus.Tests/Engine/QuarantineManagerTests.cs": {
+    "mtime": 1780608180.3596363,
+    "ast_hash": "dfcfd794486337fc8a93105301943c18",
+    "semantic_hash": ""
+  },
+  "tests/antivirus.Tests/Signatures/SignatureStoreTests.cs": {
+    "mtime": 1780606620.0200522,
+    "ast_hash": "cbef8d3ea1cae111a585d3e64e65e53e",
+    "semantic_hash": ""
+  },
+  "tests/antivirus.Tests/antivirus.Tests.csproj": {
+    "mtime": 1780521948.3125863,
+    "ast_hash": "552f726f80da952a8cfd7bb9de3e5e5b",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1780521041.605799,
+    "ast_hash": "c5744e08a9f26056ebc773496a5df0c2",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1780616963.0000021,
+    "ast_hash": "0f4d15edd4d800172f66fe49c7e25ae7",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-06-04-antivirus-implementation.md": {
+    "mtime": 1780521507.6526036,
+    "ast_hash": "8c8279de17c8cb83ef7b75041328b813",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-06-04-antivirus-design.md": {
+    "mtime": 1780521194.2721028,
+    "ast_hash": "89d911fffb9fe3d6ddd9f5b5481ea483",
+    "semantic_hash": ""
+  }
+}

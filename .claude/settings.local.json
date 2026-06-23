@@ -20,7 +20,8 @@
       "Bash(dotnet test *)",
       "Bash(Test-Path *)",
       "WebFetch(domain:github.com)",
-      "WebFetch(domain:raw.githubusercontent.com)"
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(git clone *)"
     ]
   }
 }
