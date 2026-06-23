@@ -18,7 +18,9 @@
       "Bash(Get-Content C:\\\\Users\\\\Bilal\\\\Desktop\\\\office\\\\antivirus\\\\Config\\\\AntivirusOptions.cs)",
       "Bash(dotnet run *)",
       "Bash(dotnet test *)",
-      "Bash(Test-Path *)"
+      "Bash(Test-Path *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)"
     ]
   }
 }
