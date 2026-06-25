@@ -1,5 +1,5 @@
-using Antivirus.Config;
-using Antivirus.Models;
+using AntivirusCore.Config;
+using AntivirusCore.Models;
 using Microsoft.Extensions.Options;
 
 namespace Antivirus.Signatures;

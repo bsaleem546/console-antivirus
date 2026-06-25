@@ -1,11 +1,7 @@
-using Antivirus.Models;
+using AntivirusCore.Interfaces;
+using AntivirusCore.Models;
 
 namespace Antivirus.Disk;
-
-public interface IDiskHealthReporter
-{
-    Task<DiskHealthReport> GenerateReportAsync(string? driveLetter = null, CancellationToken ct = default);
-}
 
 public sealed class DiskHealthReporter : IDiskHealthReporter
 {

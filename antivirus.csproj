@@ -28,4 +28,7 @@
   <ItemGroup>
     <Compile Remove="tests\**\*" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AntivirusCore\AntivirusCore.csproj" />
+  </ItemGroup>
 </Project>
