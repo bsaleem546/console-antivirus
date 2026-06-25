@@ -1,3 +1,4 @@
+using AntivirusCore.Interfaces;
 using Antivirus.Engine;
 using Spectre.Console;
 using System.CommandLine;
