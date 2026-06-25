@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Themes/Colors.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <SolidColorBrush x:Key="Background.Primary" Color="#F5F7FA"/>
+    <SolidColorBrush x:Key="Background.Secondary" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Background.Card" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Background.Sidebar" Color="#2C3E50"/>
+    <SolidColorBrush x:Key="Text.Primary" Color="#1A1A2E"/>
+    <SolidColorBrush x:Key="Text.Secondary" Color="#455A64"/>
+    <SolidColorBrush x:Key="Text.Muted" Color="#90A4AE"/>
+    <SolidColorBrush x:Key="Border.Default" Color="#E0E0E0"/>
+</ResourceDictionary>

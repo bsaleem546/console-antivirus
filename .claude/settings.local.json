@@ -30,7 +30,8 @@
       "Bash(sed -i '1s/^/using AntivirusCore.Interfaces;\\\\n/' Commands/QuarantineCommand.cs)",
       "Bash(sed -i '1s/^/using AntivirusCore.Interfaces;\\\\n/' Commands/DiskCommand.cs)",
       "Bash(dotnet new *)",
-      "Bash(dotnet sln *)"
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)"
     ]
   }
 }
