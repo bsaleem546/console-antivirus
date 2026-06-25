@@ -1,4 +1,4 @@
-using Antivirus.Models;
+using AntivirusCore.Models;
 using System.Management;
 
 namespace Antivirus.Disk;

@@ -27,5 +27,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="tests\**\*" />
+    <Compile Remove="AntivirusCore\**\*" />
+    <Compile Remove="AntivirusGUI\**\*" />
+    <None Remove="AntivirusGUI\**\*" />
+    <EmbeddedResource Remove="AntivirusGUI\**\*" />
+    <Page Remove="AntivirusGUI\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="AntivirusCore\AntivirusCore.csproj" />
   </ItemGroup>
 </Project>

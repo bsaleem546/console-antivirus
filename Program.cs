@@ -1,5 +1,6 @@
 using Antivirus.Commands;
-using Antivirus.Config;
+using AntivirusCore.Config;
+using AntivirusCore.Interfaces;
 using Antivirus.Disk;
 using Antivirus.Engine;
 using Antivirus.Signatures;

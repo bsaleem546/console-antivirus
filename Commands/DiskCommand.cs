@@ -1,3 +1,4 @@
+using AntivirusCore.Interfaces;
 using Antivirus.Disk;
 using Antivirus.UI;
 using Spectre.Console;

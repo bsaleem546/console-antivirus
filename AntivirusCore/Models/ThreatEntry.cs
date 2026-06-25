@@ -1,4 +1,4 @@
-namespace Antivirus.Models;
+namespace AntivirusCore.Models;
 
 public enum ThreatSeverity { Low, Medium, High, Critical }
 public enum DetectionLayer { Hash, Yara, Heuristic }

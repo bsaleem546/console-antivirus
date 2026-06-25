@@ -1,18 +1,11 @@
-using Antivirus.Config;
-using Antivirus.Models;
+using AntivirusCore.Config;
+using AntivirusCore.Interfaces;
+using AntivirusCore.Models;
 using Microsoft.Extensions.Options;
 using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace Antivirus.Engine;
-
-public interface IQuarantineManager
-{
-    Task<QuarantineEntry?> QuarantineAsync(ThreatEntry threat);
-    Task<IReadOnlyList<QuarantineEntry>> ListAsync();
-    Task<bool> RestoreAsync(string id);
-    Task<bool> DeleteAsync(string id);
-}
 
 public sealed class QuarantineManager : IQuarantineManager
 {

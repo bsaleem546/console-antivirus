@@ -21,7 +21,17 @@
       "Bash(Test-Path *)",
       "WebFetch(domain:github.com)",
       "WebFetch(domain:raw.githubusercontent.com)",
-      "Bash(git clone *)"
+      "Bash(git clone *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git checkout *)",
+      "Bash(git *)",
+      "Bash(sed -i '1s/^/using AntivirusCore.Interfaces;\\\\n/' Commands/ScanCommand.cs)",
+      "Bash(sed -i '1s/^/using AntivirusCore.Interfaces;\\\\n/' Commands/QuarantineCommand.cs)",
+      "Bash(sed -i '1s/^/using AntivirusCore.Interfaces;\\\\n/' Commands/DiskCommand.cs)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)"
     ]
   }
 }

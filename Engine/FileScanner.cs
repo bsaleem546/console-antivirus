@@ -1,13 +1,9 @@
-using Antivirus.Models;
+using AntivirusCore.Interfaces;
+using AntivirusCore.Models;
 using Antivirus.Signatures;
 using System.Security.Cryptography;
 
 namespace Antivirus.Engine;
-
-public interface IFileScanner
-{
-    Task<ThreatEntry?> ScanFileAsync(string filePath, CancellationToken ct = default);
-}
 
 public sealed class FileScanner : IFileScanner
 {

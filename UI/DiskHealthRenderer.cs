@@ -1,4 +1,4 @@
-using Antivirus.Models;
+using AntivirusCore.Models;
 using Spectre.Console;
 
 namespace Antivirus.UI;

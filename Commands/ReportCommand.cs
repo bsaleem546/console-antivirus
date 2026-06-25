@@ -1,4 +1,4 @@
-using Antivirus.Models;
+using AntivirusCore.Models;
 using Spectre.Console;
 using System.CommandLine;
 using System.Text.Json;

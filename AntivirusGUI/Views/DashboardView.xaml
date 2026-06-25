@@ -1,0 +1,74 @@
+<UserControl x:Class="AntivirusGUI.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AntivirusGUI.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Security Dashboard" FontSize="28" FontWeight="Bold"
+                   Foreground="{DynamicResource Text.Primary}" Margin="0,0,0,24"/>
+
+        <controls:ProtectionRing Grid.Row="1"
+                                  State="{Binding ProtectionState}"
+                                  HorizontalAlignment="Center" Margin="0,0,0,32"/>
+
+        <UniformGrid Grid.Row="2" Rows="1" Margin="0,0,0,24">
+            <Border Background="{DynamicResource Background.Card}" CornerRadius="8" Padding="20" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Last Scan" Foreground="{DynamicResource Text.Muted}" FontSize="12"/>
+                    <TextBlock Text="{Binding LastScanText}" Foreground="{DynamicResource Text.Primary}" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource Background.Card}" CornerRadius="8" Padding="20" Margin="4,0">
+                <StackPanel>
+                    <TextBlock Text="Files Scanned" Foreground="{DynamicResource Text.Muted}" FontSize="12"/>
+                    <TextBlock Text="{Binding FilesScannedTotal, StringFormat=N0}" Foreground="{DynamicResource Text.Primary}" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource Background.Card}" CornerRadius="8" Padding="20" Margin="4,0">
+                <StackPanel>
+                    <TextBlock Text="Threats Found" Foreground="{DynamicResource Text.Muted}" FontSize="12"/>
+                    <TextBlock Text="{Binding TotalThreatsFound}" Foreground="{DynamicResource AccentRed}" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource Background.Card}" CornerRadius="8" Padding="20" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Quarantined" Foreground="{DynamicResource Text.Muted}" FontSize="12"/>
+                    <TextBlock Text="{Binding QuarantineCount}" Foreground="{DynamicResource AccentYellow}" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <StackPanel Grid.Row="3">
+            <TextBlock Text="Additional Protection (Coming Soon)" Foreground="{DynamicResource Text.Secondary}"
+                       FontSize="14" FontWeight="SemiBold" Margin="0,0,0,12"/>
+            <UniformGrid Rows="1">
+                <Border Background="{DynamicResource Background.Card}" CornerRadius="8" Padding="20" Margin="0,0,8,0" Opacity="0.5">
+                    <StackPanel>
+                        <TextBlock Text="Firewall" Foreground="{DynamicResource Text.Primary}" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Coming Soon" Foreground="{DynamicResource Text.Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource Background.Card}" CornerRadius="8" Padding="20" Margin="4,0" Opacity="0.5">
+                    <StackPanel>
+                        <TextBlock Text="Web Shield" Foreground="{DynamicResource Text.Primary}" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Coming Soon" Foreground="{DynamicResource Text.Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource Background.Card}" CornerRadius="8" Padding="20" Margin="8,0,0,0" Opacity="0.5">
+                    <StackPanel>
+                        <TextBlock Text="Ransomware Shield" Foreground="{DynamicResource Text.Primary}" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Coming Soon" Foreground="{DynamicResource Text.Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+        </StackPanel>
+    </Grid>
+    </ScrollViewer>
+</UserControl>

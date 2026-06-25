@@ -1,16 +1,9 @@
-using Antivirus.Config;
-using Antivirus.Models;
+using AntivirusCore.Config;
+using AntivirusCore.Interfaces;
+using AntivirusCore.Models;
 using Microsoft.Extensions.Options;
 
 namespace Antivirus.Engine;
-
-public interface IScanOrchestrator
-{
-    Task<ScanResult> QuickScanAsync(IProgress<string> progress, CancellationToken ct = default);
-    Task<ScanResult> FullScanAsync(IProgress<string> progress, CancellationToken ct = default);
-    Task<ScanResult> CustomScanAsync(string path, IProgress<string> progress, CancellationToken ct = default);
-    Task<ScanResult> InfostealerScanAsync(IProgress<string> progress, CancellationToken ct = default);
-}
 
 public sealed class ScanOrchestrator : IScanOrchestrator
 {

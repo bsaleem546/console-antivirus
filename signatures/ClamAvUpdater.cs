@@ -1,4 +1,4 @@
-using Antivirus.Config;
+using AntivirusCore.Config;
 using Microsoft.Extensions.Options;
 
 namespace Antivirus.Signatures;

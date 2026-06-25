@@ -1,4 +1,4 @@
-namespace Antivirus.Models;
+namespace AntivirusCore.Models;
 
 public record QuarantineEntry(
     string Id,
