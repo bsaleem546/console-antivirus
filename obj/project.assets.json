@@ -1851,6 +1851,16 @@
         "runtime": {
           "lib/netstandard1.3/System.Xml.XDocument.dll": {}
         }
+      },
+      "AntivirusCore/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/AntivirusCore.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/AntivirusCore.dll": {}
+        }
       }
     }
   },
@@ -5866,10 +5876,16 @@
         "system.xml.xdocument.4.3.0.nupkg.sha512",
         "system.xml.xdocument.nuspec"
       ]
+    },
+    "AntivirusCore/1.0.0": {
+      "type": "project",
+      "path": "AntivirusCore/AntivirusCore.csproj",
+      "msbuildProject": "AntivirusCore/AntivirusCore.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net9.0": [
+      "AntivirusCore >= 1.0.0",
       "Microsoft.Extensions.Configuration.Json >= 9.0.0",
       "Microsoft.Extensions.DependencyInjection >= 9.0.0",
       "Microsoft.Extensions.Logging >= 9.0.0",
@@ -5905,7 +5921,11 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj": {
+              "projectPath": "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
