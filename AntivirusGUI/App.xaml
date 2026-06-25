@@ -1,9 +1,31 @@
-﻿<Application x:Class="AntivirusGUI.App"
+<Application x:Class="AntivirusGUI.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:AntivirusGUI"
-             StartupUri="MainWindow.xaml">
+             xmlns:vm="clr-namespace:AntivirusGUI.ViewModels"
+             xmlns:views="clr-namespace:AntivirusGUI.Views">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Themes/Dark.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <views:DashboardView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ScanViewModel}">
+                <views:ScanView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:QuarantineViewModel}">
+                <views:QuarantineView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ProcessMonitorViewModel}">
+                <views:ProcessMonitorView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SystemHealthViewModel}">
+                <views:SystemHealthView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView/>
+            </DataTemplate>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
