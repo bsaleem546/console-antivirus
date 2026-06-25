@@ -9,6 +9,7 @@ using AntivirusGUI.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 using System.Windows;
 
 namespace AntivirusGUI;
@@ -21,68 +22,79 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _host = Host.CreateDefaultBuilder()
-            .ConfigureServices(services =>
-            {
-                // Engine
-                services.AddSingleton(_ => new AntivirusOptions());
-                services.AddSingleton<IHashDatabase>(sp =>
+        try
+        {
+            _host = Host.CreateDefaultBuilder()
+                .ConfigureServices(services =>
                 {
-                    var opts = sp.GetRequiredService<AntivirusOptions>();
-                    return new HashDatabase(System.IO.Path.Combine(opts.SignaturesPath, "hashes.db"));
-                });
-                services.AddSingleton<IYaraEngine>(sp =>
-                {
-                    var opts = sp.GetRequiredService<AntivirusOptions>();
-                    try { return new YaraEngine(System.IO.Path.Combine(opts.SignaturesPath, "rules")); }
-                    catch { return new NullYaraEngine(); }
-                });
-                services.AddSingleton<ISignatureStore, SignatureStore>();
-                services.AddSingleton<IHeuristicAnalyzer, HeuristicAnalyzer>();
-                services.AddSingleton<IFileScanner, FileScanner>();
-                services.AddSingleton<IScanOrchestrator, ScanOrchestrator>();
-                services.AddSingleton<IQuarantineManager, QuarantineManager>();
-                services.AddSingleton<ISmartReader, SmartReader>();
-                services.AddSingleton<IChkdskRunner, ChkdskRunner>();
-                services.AddSingleton<IDiskHealthReporter, DiskHealthReporter>();
+                    // AntivirusOptions via IOptions<T>
+                    services.AddOptions<AntivirusOptions>();
 
-                // Database
-                var dbPath = System.IO.Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "Antivirus", "gui.db");
-                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(dbPath)!);
-                services.AddDbContext<AppDbContext>(opts =>
-                    opts.UseSqlite($"Data Source={dbPath}"));
+                    // Engine
+                    services.AddSingleton<IHashDatabase>(sp =>
+                    {
+                        var opts = sp.GetRequiredService<IOptions<AntivirusOptions>>().Value;
+                        return new HashDatabase(System.IO.Path.Combine(opts.SignaturesPath, "hashes.db"));
+                    });
+                    services.AddSingleton<IYaraEngine>(sp =>
+                    {
+                        var opts = sp.GetRequiredService<IOptions<AntivirusOptions>>().Value;
+                        try { return new YaraEngine(System.IO.Path.Combine(opts.SignaturesPath, "rules")); }
+                        catch { return new NullYaraEngine(); }
+                    });
+                    services.AddSingleton<ISignatureStore, SignatureStore>();
+                    services.AddSingleton<IHeuristicAnalyzer, HeuristicAnalyzer>();
+                    services.AddSingleton<IFileScanner, FileScanner>();
+                    services.AddSingleton<IScanOrchestrator, ScanOrchestrator>();
+                    services.AddSingleton<IQuarantineManager, QuarantineManager>();
+                    services.AddSingleton<ISmartReader, SmartReader>();
+                    services.AddSingleton<IChkdskRunner, ChkdskRunner>();
+                    services.AddSingleton<IDiskHealthReporter, DiskHealthReporter>();
 
-                // GUI Services
-                services.AddSingleton<INavigationService, NavigationService>();
-                services.AddSingleton<ISettingsService, SettingsService>();
-                services.AddSingleton<IGuiScanService, GuiScanService>();
-                services.AddSingleton<IGuiQuarantineService, GuiQuarantineService>();
-                services.AddSingleton<IProcessMonitorService, ProcessMonitorService>();
-                services.AddSingleton<ISystemHealthService, SystemHealthService>();
+                    // Database
+                    var dbPath = System.IO.Path.Combine(
+                        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                        "Antivirus", "gui.db");
+                    System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(dbPath)!);
+                    services.AddDbContextFactory<AppDbContext>(opts =>
+                        opts.UseSqlite($"Data Source={dbPath}"));
 
-                // ViewModels
-                services.AddSingleton<MainViewModel>();
-                services.AddTransient<DashboardViewModel>();
-                services.AddTransient<ScanViewModel>();
-                services.AddTransient<QuarantineViewModel>();
-                services.AddTransient<ProcessMonitorViewModel>();
-                services.AddTransient<SystemHealthViewModel>();
-                services.AddTransient<SettingsViewModel>();
+                    // GUI Services
+                    services.AddSingleton<INavigationService, NavigationService>();
+                    services.AddSingleton<ISettingsService, SettingsService>();
+                    services.AddSingleton<IGuiScanService, GuiScanService>();
+                    services.AddSingleton<IGuiQuarantineService, GuiQuarantineService>();
+                    services.AddSingleton<IProcessMonitorService, ProcessMonitorService>();
+                    services.AddSingleton<ISystemHealthService, SystemHealthService>();
 
-                services.AddSingleton<MainWindow>();
-            })
-            .Build();
+                    // ViewModels
+                    services.AddSingleton<MainViewModel>();
+                    services.AddTransient<DashboardViewModel>();
+                    services.AddTransient<ScanViewModel>();
+                    services.AddTransient<QuarantineViewModel>();
+                    services.AddTransient<ProcessMonitorViewModel>();
+                    services.AddTransient<SystemHealthViewModel>();
+                    services.AddTransient<SettingsViewModel>();
 
-        await _host.StartAsync();
+                    services.AddSingleton<MainWindow>();
+                })
+                .Build();
 
-        using var scope = _host.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        await db.Database.EnsureCreatedAsync();
+            await _host.StartAsync();
 
-        var window = _host.Services.GetRequiredService<MainWindow>();
-        window.Show();
+            var dbFactory = _host.Services.GetRequiredService<IDbContextFactory<AppDbContext>>();
+            await using var db = await dbFactory.CreateDbContextAsync();
+            await db.Database.EnsureCreatedAsync();
+
+            var window = _host.Services.GetRequiredService<MainWindow>();
+            window.Show();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Startup failed:\n\n{ex}", "Antivirus GUI Error",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown(1);
+        }
     }
 
     protected override async void OnExit(ExitEventArgs e)

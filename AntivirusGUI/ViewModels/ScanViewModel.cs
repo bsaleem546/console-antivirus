@@ -4,6 +4,7 @@ using AntivirusGUI.Database.Entities;
 using AntivirusGUI.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 using System.Windows;
 
@@ -14,7 +15,7 @@ public enum ScanState { Idle, Running, Paused, Completed, Cancelled }
 public partial class ScanViewModel : ObservableObject
 {
     private readonly IGuiScanService _scanService;
-    private readonly AppDbContext _db;
+    private readonly IDbContextFactory<AppDbContext> _factory;
     private CancellationTokenSource? _cts;
 
     [ObservableProperty] private ScanState _state = ScanState.Idle;
@@ -28,10 +29,10 @@ public partial class ScanViewModel : ObservableObject
     public ObservableCollection<string> LiveLog { get; } = [];
     public string[] ScanTypes { get; } = ["Quick", "Full", "Custom"];
 
-    public ScanViewModel(IGuiScanService scanService, AppDbContext db)
+    public ScanViewModel(IGuiScanService scanService, IDbContextFactory<AppDbContext> factory)
     {
         _scanService = scanService;
-        _db = db;
+        _factory = factory;
     }
 
     [RelayCommand]
@@ -58,7 +59,9 @@ public partial class ScanViewModel : ObservableObject
             ThreatCount = result.Threats.Count;
             WarningCount = result.Warnings.Count;
             State = ScanState.Completed;
-            _db.ScanHistory.Add(new ScanHistoryRecord
+
+            await using var db = await _factory.CreateDbContextAsync();
+            db.ScanHistory.Add(new ScanHistoryRecord
             {
                 ScanType = SelectedScanType,
                 StartedAt = result.StartedAt,
@@ -68,7 +71,7 @@ public partial class ScanViewModel : ObservableObject
                 WarningCount = result.Warnings.Count,
                 ErrorCount = result.Errors.Count
             });
-            await _db.SaveChangesAsync();
+            await db.SaveChangesAsync();
         }
         catch (OperationCanceledException) { State = ScanState.Cancelled; }
     }

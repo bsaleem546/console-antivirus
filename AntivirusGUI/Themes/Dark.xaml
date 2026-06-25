@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Themes/Colors.xaml"/>
+        <ResourceDictionary Source="/Themes/Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     <SolidColorBrush x:Key="Background.Primary" Color="#1A1A2E"/>
     <SolidColorBrush x:Key="Background.Secondary" Color="#16213E"/>
