@@ -5922,8 +5922,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj": {
-              "projectPath": "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj"
+            "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj": {
+              "projectPath": "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj"
             }
           }
         }

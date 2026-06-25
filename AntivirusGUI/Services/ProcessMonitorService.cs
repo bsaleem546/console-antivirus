@@ -56,7 +56,7 @@ public class ProcessMonitorService : IProcessMonitorService
     {
         if (string.IsNullOrEmpty(path)) return ProcessRisk.Unknown;
         var lower = path.ToLowerInvariant();
-        if (lower.Contains("\temp\\") || lower.Contains("\appdata\local\temp\\"))
+        if (lower.Contains("\\temp\\") || lower.Contains("\\appdata\\local\\temp\\"))
             return ProcessRisk.Suspicious;
         if (lower.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.Windows).ToLowerInvariant()))
             return ProcessRisk.Trusted;

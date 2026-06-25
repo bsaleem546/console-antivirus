@@ -26,8 +26,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj": {
-                "projectPath": "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj"
+              "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj": {
+                "projectPath": "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj"
               }
             }
           }
@@ -105,14 +105,14 @@
         }
       }
     },
-    "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj": {
+    "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj",
+        "projectUniqueName": "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj",
         "projectName": "AntivirusCore",
-        "projectPath": "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj",
+        "projectPath": "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\AntivirusCore.csproj",
         "packagesPath": "C:\\Users\\Bilal\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\obj\\",
+        "outputPath": "C:\\Users\\Bilal\\Desktop\\office\\antivirus\\AntivirusCore\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Bilal\\AppData\\Roaming\\NuGet\\NuGet.Config"

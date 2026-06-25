@@ -1,12 +1,16 @@
 using AntivirusGUI.ViewModels;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace AntivirusGUI.Controls;
 
-public partial class ProtectionRing : UserControl
+public partial class ProtectionRing : UserControl, INotifyPropertyChanged
 {
+    public event PropertyChangedEventHandler? PropertyChanged;
+
     public static readonly DependencyProperty StateProperty =
         DependencyProperty.Register(nameof(State), typeof(ProtectionState), typeof(ProtectionRing),
             new PropertyMetadata(ProtectionState.Protected, OnStateChanged));
@@ -46,8 +50,11 @@ public partial class ProtectionRing : UserControl
     private static void OnStateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is not ProtectionRing ring) return;
-        ring.OnPropertyChanged(nameof(ring.RingColor));
-        ring.OnPropertyChanged(nameof(ring.StatusIcon));
-        ring.OnPropertyChanged(nameof(ring.StatusText));
+        ring.Notify(nameof(RingColor));
+        ring.Notify(nameof(StatusIcon));
+        ring.Notify(nameof(StatusText));
     }
+
+    private void Notify([CallerMemberName] string? name = null) =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
